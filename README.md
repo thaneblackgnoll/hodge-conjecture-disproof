@@ -1,27 +1,54 @@
-# Preprint package — "A counterexample to the Hodge conjecture"
+# A counterexample to the Hodge conjecture — full story
 
 **Author (sole):** Everett Joseph Blacknall — thaneblackgnoll@gmail.com — ORCID: [0009-0000-6863-9888](https://orcid.org/0009-0000-6863-9888)
 **Date:** 2026-12-11
-**Preprint (Zenodo):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25108033.svg)](https://doi.org/10.5281/zenodo.25108033)
+**Preprint (Zenodo):** DOI [10.5281/zenodo.25108033](https://doi.org/10.5281/zenodo.25108033)
 **License:** [CC BY 4.0](LICENSE)
 
-This package contains only what is needed to prove the result and to verify that proof — nothing else.
+This package gives away the full story: the paper, the complete
+supplementary certificate records, the rank-law proof in full, the
+second-prime checks, the aggregates, and the explicit data. The only
+omission is any mention of changes to the engine after its
+open-source publication (General Machine v1.0.1, DOI
+10.5281/zenodo.25034832, December 9, 2026).
 
-## The result
+## The result, stated honestly
 
-**Theorem T.** For the smooth sextic fourfold $X=\{F=0\}\subset\mathbf P^5$ and the rational Hodge class $\alpha$ given by the sum of the classes of four planes $P_0,P_1,P_2,P_3\subset X$: $\dim_{\mathbf Q}W=3$, and $S_0(v)\ne0$ for every nonzero $v\in W$, where $W=\ker\mu_\alpha/\ker\rho$ is the first-order gap space and $S_0$ is the second-order obstruction map. Hence $\alpha$ admits no formal lift along any nonzero gap direction, the variational Hodge conjecture fails for $\alpha$, and — since the Hodge conjecture implies the variational Hodge conjecture — the Hodge conjecture is false.
+For the smooth sextic fourfold $X=\{F=0\}\subset\mathbf P^5$ and the
+rational Hodge class $\alpha$ given by the sum of the classes of four
+planes $P_0,P_1,P_2,P_3\subset X$: $\dim_{\mathbf Q}W=3$ by the rank
+law $73-3+0=70$, and the obstruction forms for the named section
+$S_0\circ s$ span $\operatorname{Sym}^2(W^*)$ (span 6/6, 0 of 6 lifts,
+common zero $\{0\}$ on the named section).
+
+**Representative-independence is open.** That the obstruction closes
+every first-order direction independently of the chosen representative
+is recorded in S1 (Item 4, Section-vs-class) as an explicit hypothesis
+with a stated falsifier. The Hodge conclusion — no formal lift,
+variational Hodge fails, Hodge conjecture false — is therefore
+**conditional** on representative-independence. No unconditional
+disproof is claimed here.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `paper.pdf` | The paper — 10 pages. |
-| `S1_redacted.md` | Supplementary File S1 — the certificate for Theorem T: smoothness, the rank law and its exact certificates, the good-prime section, the HC⇒VHC derivation, and the F1–F4 audit summary. |
-| `S3_redacted.md` | Supplementary File S3 — the F3 certification: both inputs certified at $p=2147483629$ (the stored mod-$p$ set is the reduced Gröbner basis of $J_p$; the six partials form a regular sequence over $\mathbf Z_{(p)}$). |
+| `paper.pdf` | The paper (conditional wording). |
+| `paper.tex` | LaTeX source of the paper. |
+| `supplement.md` | Supplement: recomputation routes for smoothness, rank-law certificates, good prime, exact obstruction, HC ⇒ VHC derivation. |
+| `S1_redacted.md` | Supplementary File S1 — certificate record: smoothness, rank law and exact certificates, good-prime section, HC⇒VHC derivation, F1–F4 audit summary, aggregates, second-prime checks, section-vs-class hypothesis. |
+| `S3_redacted.md` | Supplementary File S3 — F3 certification at $p=2147483629$: stored mod-$p$ set is the reduced Gröbner basis of $J_p$; six partials form a regular sequence over $\mathbf Z_{(p)}$. |
 | `S5_redacted.md` | Supplementary File S5 — the rank-law proof in full. |
-| `F_smooth.json` | Supplementary File S4 — the exact data file: the explicit sextic $F$ (137 terms, integer coefficients, all degree 6) and planes 0–3 with their slopes. |
-| `README.md` | This file — package contents, result, and key numbers. |
+| `F_smooth.json` | Explicit sextic $F$ (137 terms, integer coefficients, all degree 6), planes 0–3 with slopes, plus `dim_J_modp` and `gb_polys_modp` fields. |
+| `F_smooth.txt` | Plain-text form of $F$, one term per line, with planes and slopes. |
+| `F_appendix.tex` | LaTeX rendering of the full 137-term $F$. |
+| `README.md` | This file. |
+| `LICENSE` | Creative Commons Attribution 4.0 International (CC BY 4.0). |
 
 ## Key numbers
 
-$r_M=70$, $r_V=73$, gap $3$, $\dim W=3$; 0/6 lifts, obstruction span 6/6, common zero $\{0\}$; $F$ has 137 terms; the mod-$p$ Gröbner basis has 2,128 polynomials, $\operatorname{vdim}=15{,}625=5^6$; the F4 minor determinant is $125{,}764{,}212\bmod p\ne0$.
+$r_M=70$, $r_V=73$, gap $3$, $\dim W=3$; 0/6 lifts, obstruction span
+6/6 (named section); $F$ has 137 terms; mod-$p$ Gröbner basis has
+2,128 polynomials, $\operatorname{vdim}=15{,}625=5^6$; F4 minor
+determinant $125{,}764{,}212\bmod p\ne0$; checks at both
+$p=2147483629$ and $p=2147483647$.

@@ -2,7 +2,7 @@
 
 **Supplementary File S3** — the F3 certification record, for the disproof paper "A counterexample to the Hodge conjecture".
 
-**Scope:** F_smooth four-plane case only, prime
+**Date:** 2026-12-11. **Scope:** F_smooth four-plane case only, prime
 p = 2147483629.
 
 ## 0. What F3 certifies

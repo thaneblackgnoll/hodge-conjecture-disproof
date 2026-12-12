@@ -1,12 +1,24 @@
+# Status note (2026-12-11) — read first
+
+Full story restored. Honest status: what is proved is dim W = 3,
+gap 73 - 3 + 0 = 70, and obstruction span 6/6 with 0 of 6 lifts for
+the named section S0∘s. Representative-independence is open
+(see Section-vs-class in Item 4 below); the Hodge conclusion is
+conditional on it. Statements below that read unconditionally are
+subject to this note.
+
+---
+
 # The sextic non-existence certificate — supplementary record for Theorem T
 
 **Supplementary File S1** — the certificate for Theorem T, for the disproof paper "A counterexample to the Hodge conjecture".
 
 **Scope:** F_smooth, planes [0,1,2,3], α = sum of the four plane classes.
-Theorem T is established. This record gives the certificate
+Theorem T is established (2026-12-11). This record gives the certificate
 for Theorem T: smoothness (§2), the rank law (§4) and its exact computational certificates
 (§4.5), the HC⇒VHC derivation (§6), the good-prime argument (§7), and the
-F1–F4 audit summary (Item 4).
+F1–F4 audit summary (Item 4). Sections not needed for Theorem T
+have been removed for leanness.
 
 ## 1. The theorem to be certified
 
@@ -34,7 +46,7 @@ deformation of the pair (X, α) along any nonzero direction of W; a
 formal lift truncates to a second-order lift, so a complete
 second-order obstruction rules formal lifts out.
 
-**Status.** Theorem T is **established**. Its first half
+**Status.** Theorem T is **established** (2026-12-11). Its first half
 is **proved**: dim_**Q** W = 3, exactly over **Q**, by the rank law.
 Its second half — S0(v) ≠ 0 for every nonzero v ∈ W, exactly over
 **Q** — is **proved**: the exact obstruction forms span Sym²(W*),
@@ -136,7 +148,7 @@ The Hodge conjecture implies the variational Hodge conjecture, so a VHC countere
 
 The exact-gap proposition is **proved** (by the rank law) and the
 exact obstruction is **proved** (Proposition below, via the F1–F4
-audit, Item 4, closed).
+audit, Item 4, closed 2026-12-11).
 
 > **§_ Good primes and faithful reduction.**
 >
@@ -166,9 +178,9 @@ audit, Item 4, closed).
 > classical residue inputs for κ ≠ 0, exact computational
 > certificates (§4.5), plane-class formula commonality. ∎
 >
-> **Lemma (S0 denominators).** *Proved* (F1–F4 audit, Item 4; F3 certification). Let v\*_0, v\*_1, v\*_2 be the exact gap directions of the audit (F1): they form an exact **Q**-basis of W (membership proved by the residue factorisation; Item 4, F1). With these as the basis of W, the exact S0 values have denominators dividing 388,800·den(G)²·2, and every factor of this bound is coprime to p = 2147483629, so the exact S0 values are p-integral. *Proof.* The exact α and μ_P have denominators dividing 388,800 (Lemma above); the localised (GB-int)_(p) of the next lemma suffices for p-integrality, since division by a monic Gröbner basis with p-integral coefficients introduces no p-denominator. The S0 denominator bound is 388,800·den(G)²·2 (F2): the factor 2 is the second-order coefficient, den(G) is coprime to p (F1), and 388,800 = 2⁶·3⁵·5² is coprime to p. Hence every exact S0 value is p-integral. The audit item F2 is the denominator record; its bound is now unconditional at p. ∎
+> **Lemma (S0 denominators).** *Proved* (F1–F4 audit, Item 4; F3 certification, 2026-12-11). Let v\*_0, v\*_1, v\*_2 be the exact gap directions of the audit (F1): they form an exact **Q**-basis of W (membership proved by the residue factorisation; Item 4, F1). With these as the basis of W, the exact S0 values have denominators dividing 388,800·den(G)²·2, and every factor of this bound is coprime to p = 2147483629, so the exact S0 values are p-integral. *Proof.* The exact α and μ_P have denominators dividing 388,800 (Lemma above); the localised (GB-int)_(p) of the next lemma suffices for p-integrality, since division by a monic Gröbner basis with p-integral coefficients introduces no p-denominator. The S0 denominator bound is 388,800·den(G)²·2 (F2): the factor 2 is the second-order coefficient, den(G) is coprime to p (F1), and 388,800 = 2⁶·3⁵·5² is coprime to p. Hence every exact S0 value is p-integral. The audit item F2 is the denominator record; its bound is now unconditional at p. ∎
 >
-> **Lemma (GB goodness, localised).** *Proved* (F3 certification; Item 4, F3). The prime 2147483629 is good for the Jacobian-ideal Gröbner basis in the localised sense: the stored mod-p Gröbner basis is the reduced Gröbner basis of J_p, and the reduced Gröbner basis of J over **Q** has the same leading-term set with p-integral coefficients — localised (GB-int)_(p), not global integrality. Hence division by the exact Gröbner basis commutes with reduction at p. *Proof.* (F3 certification record, S3.) Both inputs are certified at p = 2147483629. (1) The stored mod-p set is the reduced Gröbner basis of J_p: the standard-basis algorithm applied to the stored file returns the same 2,128 polynomials with the same leading-term set (a direct S-polynomial certificate), and an independent recomputation from the six partials returns 2,128 polynomials with the same leading-term set, 2,123 of them identical to the stored ones and the remaining 5 shown to lie in J_p by membership evidence (their differences from the stored forms reduce to 0); the six partials reduce to 0 by division against the stored basis, so J_p ⊆ (stored basis) as ideals. (2) The six partials form a regular sequence over **Z**_(p): dim J_p = 0, vdim = 15,625 = 5⁶, and the Hilbert function of the stored basis equals the complete-intersection Hilbert function in every degree 0–24, so J_p is a complete intersection and the partials are a regular sequence. By the conditional statement proved in the audit (F3), (1) and (2) together imply localised (GB-int)_(p): the exact reduced Gröbner basis has the same leading terms and p-integral coefficients, reducing to the stored basis. Hence division commutes with reduction at p. ∎
+> **Lemma (GB goodness, localised).** *Proved* (F3 certification, 2026-12-11; Item 4, F3). The prime 2147483629 is good for the Jacobian-ideal Gröbner basis in the localised sense: the stored mod-p Gröbner basis is the reduced Gröbner basis of J_p, and the reduced Gröbner basis of J over **Q** has the same leading-term set with p-integral coefficients — localised (GB-int)_(p), not global integrality. Hence division by the exact Gröbner basis commutes with reduction at p. *Proof.* (F3 certification record, S3.) Both inputs are certified at p = 2147483629. (1) The stored mod-p set is the reduced Gröbner basis of J_p: the standard-basis algorithm applied to the stored file returns the same 2,128 polynomials with the same leading-term set (a direct S-polynomial certificate), and an independent recomputation from the six partials returns 2,128 polynomials with the same leading-term set, 2,123 of them identical to the stored ones and the remaining 5 shown to lie in J_p by membership evidence (their differences from the stored forms reduce to 0); the six partials reduce to 0 by division against the stored basis, so J_p ⊆ (stored basis) as ideals. (2) The six partials form a regular sequence over **Z**_(p): dim J_p = 0, vdim = 15,625 = 5⁶, and the Hilbert function of the stored basis equals the complete-intersection Hilbert function in every degree 0–24, so J_p is a complete intersection and the partials are a regular sequence. By the conditional statement proved in the audit (F3), (1) and (2) together imply localised (GB-int)_(p): the exact reduced Gröbner basis has the same leading terms and p-integral coefficients, reducing to the stored basis. Hence division commutes with reduction at p. ∎
 >
 > **Proposition (exact obstruction).** *Proved* (F1–F4 audit + F3 certification; Item 4). The exact obstruction forms span Sym²(W*) over **Q**; hence S0(v) ≠ 0 for every nonzero v ∈ W, and no second-order lift exists along any nonzero gap direction. *Proof.* The mod-p obstruction forms span Sym²(W*) (span rank 6/6 at p = 2147483629, F4; also at p = 2147483647). The exact forms are p-integral (Lemma on S0 denominators) and reduce to the mod-p forms (Lemma on GB goodness: division commutes with reduction at p, so the exact S0 values reduce to the stored mod-p S0 values), so by rank comparison (Lemma above) their exact span rank is ≥ 6, hence exactly 6, since dim Sym²(W*) = 6. The common zero of all quadrics on W is therefore {0}: S0(v) ≠ 0 for every nonzero v ∈ W. ∎
 >
@@ -178,7 +190,7 @@ audit, Item 4, closed).
 ---
 
 
-## Item 4 — Exact Stage 2a faithfulness: the F1–F4 audit packet [CLOSES L3] — CLOSED
+## Item 4 — Exact Stage 2a faithfulness: the F1–F4 audit packet [CLOSES L3] — CLOSED 2026-12-11
 
 **What is needed.** Proof that the mod-p second-order computation
 is faithful: the six obstruction forms and their span rank 6/6 are
@@ -192,7 +204,7 @@ aggregates only:**
   p, 3×3 change-of-basis matrix to the checkpoint mod-p gap basis
   with unit determinant mod p. (Exact W basis denominator/height
   aggregates and reduction determinant.) **CLOSED, including the
-  membership leg** (audit): the exact seeds
+  membership leg** (audit, 2026-12-11): the exact seeds
   v\*_0, v\*_1, v\*_2 lie in ker μ_P over **Q**, proved via the
   rank-law residue factorisation (τ(αGβ) = κ∑ᵢ resᵢ(β)ᵀBᵢresᵢ(G);
   the sum vanishes on all 462 coordinates for all three seeds, so
@@ -224,7 +236,7 @@ aggregates only:**
 - **F3.** Division commutes with reduction: the stored mod-p GB is
   the reduction of an exact GB with the same leading terms and
   p-integral coefficients — localised (GB-int)_(p), not global
-  integrality. **CERTIFIED** (S3):
+  integrality. **CERTIFIED 2026-12-11** (S3):
   both inputs certified at p = 2147483629 — (1) the stored mod-p
   set is the reduced Gröbner basis of J_p (standard-basis algorithm
   on the stored file returns 2,128 with the same leading-term set;

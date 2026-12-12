@@ -1,0 +1,358 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A counterexample to the Hodge conjecture}
+\author{Everett Joseph Blacknall\\ \texttt{thaneblackgnoll@gmail.com}}
+\date{11 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the smooth sextic fourfold $X\subset\mathbf P^5$ and rational Hodge class $\alpha$ of \S\ref{sec:setup}, we prove $\dim_{\mathbf Q}W=3$ for the first-order gap space $W$, with rank law $r_M=73-3+0=70$, and $(S_0\circ s)(v)\ne0$ for every nonzero $v\in W$, where $s$ is the section of \S\ref{sec:stage2a}.1 and the mod-$p$ obstruction forms span $\operatorname{Sym}^2(W^*)$ ($0/6$ lift, span $6/6$). Representative-independence of $S_0$, needed to extend the second statement to every representative, is not proved here and is stated as an open point in \S\ref{sec:stage2a}.1.
+\end{abstract}
+
+\section{Introduction}
+
+The Hodge conjecture implies the variational Hodge conjecture: an algebraic class deforms with its variety. Hence a rational Hodge class with no formal lift along a nonzero first-order gap direction would disprove the Hodge conjecture.
+
+Let $X=\{F=0\}\subset\mathbf P^5$ and $\alpha$ be as in \S\ref{sec:setup}, $W=\ker\mu_\alpha/\ker\rho$, and $S_0$ the second-order obstruction map of \S\ref{sec:stage2a}.1, with section $s$ as there.
+
+\begin{theorem}[Theorem T, as proved here]\label{thm:T}
+$\dim_{\mathbf Q}W=3$, and $(S_0\circ s)(v)\ne0$ for every nonzero $v\in W$.
+\end{theorem}
+
+The extension of the second statement from the section $s$ to every representative of every class in $W$ requires representative-independence of $S_0$ under change of representative by an element of $\ker\rho$. That independence is not proved in this paper; see \S\ref{sec:stage2a}.1. With it, no formal lift would exist along any nonzero gap direction, the variational Hodge conjecture would fail for $\alpha$, and the Hodge conjecture would be false.
+
+\section{The sextic, the planes, and the Hodge class}\label{sec:setup}
+
+Let $F\in\mathbf Z[x_0,\dots,x_5]$ be the sextic recorded in \texttt{F\_smooth.json} (137 terms). Put $S=\mathbf Q[x_0,\dots,x_5]$, let $J$ be its Jacobian ideal, and let $R=S/J$ be its Jacobian ring. The four planes $P_0,P_1,P_2,P_3\subset\{F=0\}$ are the matching-$A$ coordinate-paired planes with slopes
+$$
+(1,2,1),\qquad (2,1,1),\qquad (3,4,1),\qquad (4,3,1),
+$$
+i.e.\ $P_i$ is cut out, for $j=0,1,2$, by $y_{i,j}:=x_{2j}-s_{i,j}x_{2j+1}=0$, with $z_j:=x_{2j+1}$ coordinates on $P_i\simeq\mathbf P^2$. Let $\alpha=\sum_{i=0}^3\alpha_i\in R_{12}$ be the sum of the four plane classes, $\alpha_i$ represented by the determinant formula of \S\ref{sec:coords}, and let
+$$
+\mu_\alpha:R_6\longrightarrow R_{18},\qquad H\longmapsto \alpha H,
+\qquad r_M:=\operatorname{rank}\mu_\alpha.
+$$
+Let $\rho$ be the restriction map of \S\ref{sec:restrict}, $r_V:=\operatorname{rank}\rho$, and $W=\ker\mu_\alpha/\ker\rho$. The second-order obstruction map $S_0$ is defined in \S\ref{sec:stage2a}.1.
+
+\section{Smoothness}\label{sec:smooth}
+
+\begin{lemma}[Smoothness]\label{lem:smooth}
+$X=\{F=0\}$ is smooth over $\mathbf Q$.
+\end{lemma}
+
+\begin{proof}
+The Jacobian ideal $J$ is zero-dimensional mod $p=32003$, hence the projective hypersurface is smooth mod $32003$. The singular locus of the family over $\operatorname{Spec}\mathbf Z$ is closed and the total space is irreducible, so if it contained the generic point it would meet every fibre, contradicting smoothness mod $32003$; hence the generic fibre over $\mathbf Q$ is smooth.
+\end{proof}
+
+\section{The first-order gap: the kernel-pairing rank law}\label{sec:ranklaw}
+
+\subsection{The trace and the pairing}
+
+The six partial derivatives $F_{x_0},\dots,F_{x_5}$ form a regular sequence of quintics (Lemma~\ref{lem:smooth}); $R$ is an Artinian Gorenstein graded ring with socle degree $24$ and $\dim_{\mathbf Q}R_{24}=1$; the socle pairing $R_{18}\times R_6\to R_{24}$ is perfect. The Grothendieck residue functional
+$$
+\tau(P):=\operatorname{Res}_x\!\left[\frac{P\,dx_0\wedge\cdots\wedge dx_5}{F_{x_0},\dots,F_{x_5}}\right],\qquad P\in S_{24},
+$$
+is well defined, vanishes on $J_{24}$, and is nonzero. For the bilinear form on $S_6$
+$$
+\widetilde M(G,\beta):=\tau(\alpha G\beta),
+$$
+one has $J_6\subseteq\ker\widetilde M$ on both sides and $\operatorname{rank}\widetilde M=r_M$.
+
+Indeed, smoothness says the partials have no common zero in $\mathbf P^5$, so $J$ is zero-dimensional; six homogeneous forms in six variables generating a zero-dimensional ideal in the Cohen--Macaulay ring $S$ form a regular sequence, hence $R$ is Artinian Gorenstein with socle degree $6\cdot5-6=24$, $\dim R_{24}=1$, and perfect socle pairing. Local duality gives $\tau\ne0$ and that $\tau$ vanishes on $J_{24}$; see Kunz \cite{K}.
+
+Changing the representative of $\alpha$ by an element of $J_{12}$ changes $\alpha G\beta$ by an element of $J_{24}$, on which $\tau$ vanishes, so $\widetilde M$ is well defined. If $G\in J_6$ then $\alpha G\beta\in J_{24}$, so $J_6$ is in the kernel on both sides and $\widetilde M$ descends to $R_6$. The descended form is $(G,\beta)\mapsto\tau(\beta\cdot\mu_\alpha(G))$; since $R_{18}\to(R_6)^*$ given by the socle pairing composed with any nonzero $\tau$ is an isomorphism, its rank equals $\operatorname{rank}\mu_\alpha=r_M$.
+
+\subsection{Plane coordinates and the homotopy}\label{sec:coords}
+
+Fix a plane $P_i$ with slopes $s=(s_0,s_1,s_2)$ and coordinates $y_j=x_{2j}-s_jx_{2j+1}$, $z_j=x_{2j+1}$ ($j=0,1,2$), so $x_{2j}=y_j+s_jz_j$, $x_{2j+1}=z_j$, and $P_i=\{y=0\}$. Since $F$ vanishes identically on $P_i$, $F(0,z)\equiv0$, and there is a homotopy decomposition
+$$
+F(y,z)=\sum_{j=0}^2 y_j\,\mathcal G_j(y,z),
+\qquad \mathcal G_j(0,z)=F_{y_j}(0,z)=:G_{i,j}(z),
+$$
+with $\mathcal G_j$ quintic and $G_{i,j}$ a quintic in $z$ alone. The plane class is represented (determinant formula, orientation sign $+1$ for matching $A$ in flattened order) by
+$$
+\alpha_i=\frac{\det\bigl(\partial\mathcal G_j/\partial z_k\bigr)_{j,k}}{216},
+\qquad 216=6^3,
+$$
+a degree-$12$ form, with $1/216$ and the orientation sign the same for all four planes.
+
+\begin{lemma}[$\det A=-1$]\label{lem:detA}
+Let $A$ be the linear map $x\mapsto w=(y_0,y_1,y_2,z_0,z_1,z_2)$. Then $\det A=-1$ for every slope vector $s$, in particular for all four planes.
+\end{lemma}
+
+\begin{proof}
+Reordering $w$ to $(y_0,z_0,y_1,z_1,y_2,z_2)$ is the permutation with one-line form $[0,2,4,1,3,5]$, which has $3$ inversions, hence sign $-1$. In the reordered coordinates $A$ is block-diagonal with blocks $\begin{pmatrix}1&-s_j\\0&1\end{pmatrix}$, each of determinant $1$. Hence $\det A=-1$, independent of $s$.
+\end{proof}
+
+\subsection{The plane-local residue factorisation}\label{sec:residue}
+
+\begin{lemma}[Residue transformation law, form used]\label{lem:translaw}
+Let $f=(f_1,\dots,f_n)$ be a regular sequence and $g=Mf$ with $M$ a matrix of polynomials. Then for $h$ of the appropriate degree,
+$$
+\operatorname{Res}\!\left[\frac{h\,dw}{g_1,\dots,g_n}\right]
+=\operatorname{Res}\!\left[\frac{h\det(M)^{-1}\,dw}{f_1,\dots,f_n}\right]
+$$
+whenever both sides are defined; permuting the generators multiplies the residue by the sign of the permutation (Kunz \cite{K}).
+\end{lemma}
+
+\begin{lemma}[Plane-local residue]\label{lem:planelocal}
+For $G,\beta\in S_6$ with restrictions $g=G|_{P_i}$, $b=\beta|_{P_i}\in\mathbf Q[z]_6$,
+$$
+\tau(\alpha_iG\beta)
+=\kappa\cdot\operatorname{Res}_z\!\left[
+\frac{g(z)b(z)\,dz_0\wedge dz_1\wedge dz_2}
+{G_{i,0},G_{i,1},G_{i,2}}\right],
+\qquad \kappa=-\frac1{216}\ne0,
+$$
+with the \textbf{same} $\kappa$ for $i=0,1,2,3$ for $\tau$ as in \S4.1.
+\end{lemma}
+
+\begin{proof}
+Write $P=\alpha_iG\beta\in S_{24}$, so $\tau(P)=\operatorname{Res}_x[P\,dx/F_x]$.
+
+\textit{Step 1: linear coordinates $x\to w=(y,z)$.} $F_x=A^TF_w$ (chain rule, $w=Ax$) and $dx=\det(A)^{-1}dw$, so by Lemma~\ref{lem:translaw} with $M=A^T$,
+$$
+\operatorname{Res}_x\!\left[\frac{P\,dx}{F_x}\right]
+=\det(A)^{-2}\operatorname{Res}_w\!\left[\frac{P\,dw}{F_w}\right]
+=\operatorname{Res}_w\!\left[\frac{P\,dw}{F_{y_0},F_{y_1},F_{y_2},
+F_{z_0},F_{z_1},F_{z_2}}\right],
+$$
+using $\det A=-1$ (Lemma~\ref{lem:detA}). The factor is $1$ for every plane.
+
+\textit{Step 2: the $u$-substitution.} From $F=\sum_l y_l\mathcal G_l$,
+$$
+F_{z_k}=\sum_l y_l\,\frac{\partial\mathcal G_l}{\partial z_k},
+\qquad\text{i.e.}\qquad u:=F_z=H^Ty,\quad
+H_{lk}:=\frac{\partial\mathcal G_l}{\partial z_k}.
+$$
+Apply Lemma~\ref{lem:translaw} to the last three generators, $u=H^Ty$, $\det H^T=\det H=\det(\partial\mathcal G_j/\partial z_k)$:
+$$
+\operatorname{Res}_w\!\left[\frac{P\,dw}{F_y,F_z}\right]
+=\operatorname{Res}_w\!\left[\frac{P\det(H)^{-1}\,dw}{F_y,y}\right].
+$$
+But $P=\alpha_iG\beta=\det(H)\,G\beta/216$ by the determinant formula, so $\det(H)$ cancels exactly:
+$$
+\tau(\alpha_iG\beta)=\frac1{216}
+\operatorname{Res}_w\!\left[\frac{G\beta\,dw}
+{F_{y_0},F_{y_1},F_{y_2},y_0,y_1,y_2}\right].
+$$
+\textit{Step 3: iterated residue, $y=0$.} Reordering the generators $(F_y,y)\to(y,F_y)$ is a permutation of sign $(-1)^{3\cdot3}=-1$. Now $F_{y_j}(y,z)=G_{i,j}(z)+\sum_l y_l(\cdots)$, i.e.\ $(y,F_y)$ is obtained from $(y,G_i(z))$ by a block-triangular generator transformation $\begin{pmatrix}I&0\\ B&I\end{pmatrix}$ of determinant $1$, so by Lemma~\ref{lem:translaw} the residue is unchanged if $F_y$ is replaced by $G_i(z)$. The numerator $G\beta$ may likewise be replaced by its restriction $gb$ at $y=0$, since the difference lies in the ideal $(y_0,y_1,y_2)$ and the residue vanishes on numerators in the denominator ideal. The symbol now splits as a product of complete intersections in disjoint variables:
+$$
+\operatorname{Res}_{(y,z)}\!\left[\frac{g(z)b(z)\,dy\wedge dz}
+{y_0,y_1,y_2,G_{i,0},G_{i,1},G_{i,2}}\right]
+=\operatorname{Res}_y\!\left[\frac{dy}{y_0,y_1,y_2}\right]
+\cdot\operatorname{Res}_z\!\left[\frac{gb\,dz}{G_{i,0},G_{i,1},G_{i,2}}\right],
+$$
+and $\operatorname{Res}_y[dy/y]=1$. Collecting the sign gives $\kappa=-1/216$, the same for all four planes.
+\end{proof}
+
+The $G_{i,j}$ have no common zero in $\mathbf P^2$: at a common zero $z\ne0$, $y=0$, one would have $F_y=G_i(z)=0$ and $F_z=0$, a singular point of $\{F=0\}$ on $P_i$, contradicting Lemma~\ref{lem:smooth}. Hence $G_{i,0},G_{i,1},G_{i,2}$ is a regular sequence of quintics in three variables, $\mathbf Q[z]/(G_i)$ is Artinian Gorenstein with socle degree $12$, and $\tau_i(q):=\operatorname{Res}_z[q\,dz/G_i]$ on $\mathbf Q[z]_{12}$ is nonzero and vanishes on $(G_i)_{12}$. Its normalisation is $\tau_i(\det(\partial G_{i,j}/\partial z_k))=5^3=125$ (Kunz \cite{K}; Scheja--Storch \cite{SS}).
+
+\subsection{\texorpdfstring{Restriction, $Q_i$, $\rho$, and $C$}{Restriction, Qi, rho, and C}}\label{sec:restrict}
+
+\begin{lemma}[\texorpdfstring{$\operatorname{res}_i(J_6)=(G_i)_6$, $\dim Q_i=19$}{res_i(J_6)=(G_i)_6, dim Q_i=19}]\label{lem:resJ}
+Restriction to $P_i$ maps $J_6$ onto $(G_i)_6$, the degree-$6$ piece of the ideal generated by $G_{i,0},G_{i,1},G_{i,2}$. Hence for $Q_i:=\mathbf Q[z]_6/(G_i)_6$, $\dim_{\mathbf Q}Q_i=28-9=19$.
+\end{lemma}
+
+\begin{proof}
+By the chain rule, $F_{x_{2j}}=F_{y_j}$ and $F_{x_{2j+1}}=-s_jF_{y_j}+F_{z_j}$; at $y=0$, $F_{z_j}=0$ (Step 2 above), so $F_{x_{2j}}|_{P_i}=G_{i,j}$ and $F_{x_{2j+1}}|_{P_i}=-s_jG_{i,j}$. $J_6$ is spanned by $x_mF_{x_m}$-type products (linear form times a partial); restricting, every generator is a linear $z$-form times a combination of the $G_{i,j}$, so $\operatorname{res}_i(J_6)\subseteq(G_i)_6$. Conversely $z_kG_{i,j}=\operatorname{res}_i(x_{2k+1}F_{x_{2j}})$, and the $z_kG_{i,j}$ span $(G_i)_6$, giving equality. Since the $G_{i,j}$ are a regular sequence of quintics (\S\ref{sec:residue}), the Hilbert series of $\mathbf Q[z]/(G_i)$ is $(1-t^5)^3/(1-t)^3$, whose $t^6$ coefficient is $\binom{8}{2}-3\binom{3}{2}=28-9=19$.
+\end{proof}
+
+Define $B_i(g,b):=\tau_i(gb)$ for $g,b\in\mathbf Q[z]_6$. If $g\in(G_i)_6$ then $gb\in(G_i)_{12}$ and $\tau_i$ vanishes, so $B_i$ descends to $Q_i$; by Gorenstein duality in degree $6$ vs socle degree $12$ (\S4.1 in three variables) the descended form is \textbf{perfect}: $\operatorname{rank}B_i=19$.
+
+Choose $\Pi_i:\mathbf Q[z]_6\to\mathbf Q^{19}$ whose rows are a basis of the annihilator $\operatorname{Ann}((G_i)_6)\subset(\mathbf Q[z]_6)^*$; thus $\ker\Pi_i=(G_i)_6$ and $\Pi_i$ induces an isomorphism $Q_i\simeq\mathbf Q^{19}$. There is a unique symmetric $C_i$ ($19\times19$) with $B_i=\Pi_i^TC_i\Pi_i$, and $C_i$ is invertible because $\operatorname{rank}B_i=19=\operatorname{rank}\Pi_i$. Set
+$$
+\rho_i:=\Pi_i\circ\operatorname{res}_i:S_6\longrightarrow\mathbf Q^{19},
+\qquad \rho:=\begin{pmatrix}\rho_0\\\rho_1\\\rho_2\\\rho_3\end{pmatrix}
+:S_6\to\mathbf Q^{76},\qquad C:=\operatorname{diag}(C_0,\dots,C_3).
+$$
+By Lemma~\ref{lem:resJ}, $J_6\subseteq\ker\rho$, so $\rho$ induces the restriction map $R_6\to\mathbf Q^{76}$, and $r_V=\operatorname{rank}\rho$ on either domain.
+
+\begin{corollary}[Factorisation]\label{cor:factor}
+$\widetilde M=\kappa\rho^TC\rho$ as bilinear forms / matrices on $S_6$ ($\dim S_6=\binom{11}{5}=462$).
+\end{corollary}
+
+\begin{proof}
+Sum Lemma~\ref{lem:planelocal} over $i=0,\dots,3$: $\widetilde M(G,\beta)=\kappa\sum_i B_i(\operatorname{res}_iG,\operatorname{res}_i\beta)=\kappa\sum_i(\rho_iG)^TC_i(\rho_i\beta)=\kappa(\rho G)^TC(\rho\beta)$.
+\end{proof}
+
+\begin{corollary}[\texorpdfstring{$\ker\rho\subseteq\ker\mu_\alpha$}{ker rho subset ker mu alpha}]\label{cor:kerincl}
+On $R_6$, $\ker\rho\subseteq\ker\mu_\alpha$.
+\end{corollary}
+
+\begin{proof}
+If $\rho v=0$ then $\widetilde Mv=\kappa\rho^TC\rho v=0$; $\widetilde M$ on $R_6$ is $\mu_\alpha$ followed by the socle-pairing isomorphism (\S4.1), so $\mu_\alpha v=0$.
+\end{proof}
+
+\subsection{The rank law}
+
+\begin{lemma}[Kernel-pairing rank law, this case]\label{lem:ranklaw}
+Let $U=\kappa\rho^TC$ ($462\times76$), $V^T=\rho$, so $\widetilde M=UV^T$. Suppose $C$ invertible, $\kappa\ne0$, $\operatorname{rank}\rho=73$. Then $\operatorname{rank}U=73$, $\dim\ker V=\dim\ker\rho^T=3$, $\ker U=C^{-1}\ker\rho^T$, and
+$$
+r_M=\operatorname{rank}\widetilde M
+=73-3+\operatorname{rank}G=70+\operatorname{rank}G,
+$$
+where $G$ is the Gram matrix of $C^{-1}$ restricted to $\ker\rho^T$ (in any basis). In particular $r_M=70$ iff $G=0$.
+\end{lemma}
+
+\begin{proof}
+$\operatorname{rank}U=\operatorname{rank}\rho^T=73$ since $\kappa C$ is invertible; $\dim\ker\rho^T=76-73=3$; $Un=0\iff C n\in\ker\rho^T\iff n\in C^{-1}\ker\rho^T$ (using $C$ symmetric only to write the Gram form below). Now $\operatorname{rank}\widetilde M=\operatorname{rank}\rho-\dim\ker(U|_{\operatorname{im}\rho})$. Let $K=\ker\rho^T=(\operatorname{im}\rho)^\perp$ (standard dot product). The radical of the Gram pairing $(n,n')\mapsto n^TC^{-1}n'$ on $K$ is $\{n\in K:C^{-1}n\perp K\}=\{n\in K:C^{-1}n\in\operatorname{im}\rho\}$, and $n\mapsto C^{-1}n$ injects it onto $\ker U\cap\operatorname{im}\rho=\ker(U|_{\operatorname{im}\rho})$. Hence $\dim\ker(U|_{\operatorname{im}\rho})=\dim\operatorname{rad}(G)=3-\operatorname{rank}G$, and $r_M=73-(3-\operatorname{rank}G)$.
+\end{proof}
+
+\subsection{\texorpdfstring{The B\'ezoutian certificate for $G$}{The Bezoutian certificate for G}}
+
+For each plane, let $\Delta_{jk}(z,z')$ be the divided differences
+$$
+\Delta_{jk}=\frac{G_{i,j}(z_0,\dots,z_{k-1},z'_k,\dots,z'_2)
+-G_{i,j}(z_0,\dots,z_k,z'_{k+1},\dots,z'_2)}{z_k-z'_k},
+$$
+and let $Z_i$ be the degree-$(6,6)$ block (in the monomial bases of $\mathbf Q[z]_6$, $\dim28$) of the B\'ezoutian determinant $\det(\Delta_{jk})$: an explicit integer $28\times28$ matrix. The only property used is the identity
+\begin{equation}
+B_iZ_iB_i=B_i\qquad(i=0,1,2,3), \tag{$\ast$}
+\end{equation}
+which holds exactly over $\mathbf Q$ (\S\ref{sec:certs}).
+
+\begin{lemma}[Gram via B\'ezoutians]\label{lem:grambez}
+Assume $(\ast)$. For $n,n'\in\ker\rho^T$, writing $w_i=\Pi_i^Tn_i\in\operatorname{Ann}((G_i)_6)$ and $w_i'=\Pi_i^Tn_i'$,
+$$
+n^TC^{-1}n'=\sum_{i=0}^3 w_i^TZ_iw_i'.
+$$
+Moreover $n\mapsto(w_i)$ is an isomorphism $\ker\rho^T\simeq W$, where
+$$
+W=\Bigl\{(w_i):w_i\in\operatorname{Ann}((G_i)_6),\
+\sum_i\operatorname{res}_i^Tw_i=0\Bigr\}.
+$$
+\end{lemma}
+
+\begin{proof}
+$\Pi_i^T$ is injective with image $\operatorname{Ann}((G_i)_6)$ by construction, and $\sum_i\operatorname{res}_i^Tw_i=\rho^Tn$ since $\rho=\mathrm{stack}(\Pi_i\circ\operatorname{res}_i)$; this gives $W\simeq\ker\rho^T$. For the identity, fix a section $S_i$ of $\Pi_i$ and put $u=S_iC_i^{-1}n_i$, $u'=S_iC_i^{-1}n_i'$. Then $B_iu=\Pi_i^TC_i\Pi_iS_iC_i^{-1}n_i=\Pi_i^Tn_i=w_i$, similarly $B_iu'=w_i'$, and by $(\ast)$
+$$
+w_i^TZ_iw_i'=u^TB_iZ_iB_iu'=u^TB_iu'
+=n_i^TC_i^{-1}\Pi_iS_iC_i^{-1}n_i'=n_i^TC_i^{-1}n_i',
+$$
+using $C_i$ symmetric. Summing over $i$ gives the claim.
+\end{proof}
+
+$W$ is cut out by $36$ annihilator equations ($9$ per plane) and $462$ restriction equations: a $498\times112$ integer system ($112=4\cdot28$).
+
+\subsection{Exact certificates}\label{sec:certs}
+
+The following hold exactly over $\mathbf Q$. They are the finite exact inputs to Theorem~\ref{thm:ranklaw}. A recomputation route from $F$ and the four slope vectors is given in the Supplement, \S3; the exact basis vectors and matrices themselves are not included in this package.
+
+\begin{enumerate}
+\item \textbf{$\tau_i$ identification.} $\tau_i$ on $\mathbf Q[z]_{12}$ ($\dim91$) is characterised by $108$ equations $\tau_i(z^aG_{i,j})=0$ ($a$ degree $7$) plus the normalisation $\tau_i(\det\partial G_i/\partial z)=125$. The equation system has nullity exactly $1$, and the solution is the canonical residue of \S\ref{sec:residue}, not an arbitrary annihilator.
+\item \textbf{$B_iZ_iB_i=B_i$ exactly}, all four planes, with $Z_i$ the explicit integer B\'ezoutian blocks of \S4.6.
+\item \textbf{$\dim W=3$, $\operatorname{rank}\rho=73$.} The $498\times112$ equation matrix has rank $109$, and three exact rational basis vectors satisfying all $498$ equations exactly give $\dim W\ge3$. Hence $\dim W=3$, $\dim\ker\rho^T=3$, $\operatorname{rank}\rho=76-3=73=r_V$ exactly.
+\item \textbf{Gram $=0$ exactly.} $\sum_iw_i^TZ_iw_i'=0$ as a $3\times3$ matrix in exact rational arithmetic.
+\end{enumerate}
+
+\begin{theorem}[Rank law, $F_{\mathrm{smooth}}$ four-plane case]\label{thm:ranklaw}
+Under Lemma~\ref{lem:smooth} (smoothness), and given the exact certificates of \S\ref{sec:certs},
+$$
+r_M=70,\qquad r_V=73,\qquad \text{gap}:=r_V-r_M=3
+$$
+exactly over $\mathbf Q$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:ranklaw} and certificates 3--4, $r_M=73-3+0=70$; $r_V=73$; gap $=3$, exactly over $\mathbf Q$.
+\end{proof}
+
+\begin{corollary}[Gap space dimension]\label{cor:gapdim}
+$\dim_{\mathbf Q}\ker\mu_\alpha/\ker\rho=3$ on $R_6$.
+\end{corollary}
+
+\begin{proof}
+$J_6$ lies in both kernels on $S_6$ (\S4.1, Lemma~\ref{lem:resJ}), so passing $S_6\to R_6$ subtracts $\dim J_6$ from both kernel dimensions; on $S_6$, $\dim\ker\widetilde M-\dim\ker\rho=(462-70)-(462-73)=3$ by rank--nullity and Theorem~\ref{thm:ranklaw}, and $\ker\rho\subseteq\ker\mu_\alpha$ by Corollary~\ref{cor:kerincl}, so the quotient has dimension $3$.
+\end{proof}
+
+\section{The second-order obstruction}\label{sec:stage2a}
+
+\subsection{The obstruction map}
+
+Let $W$ be as in \S\ref{sec:setup}, $\dim_{\mathbf Q}W=3$ (Corollary~\ref{cor:gapdim}). The second-order obstruction map $S_0:W\to R_{18}/\operatorname{im}(\mu_\alpha)$ is the quadratic map given by Griffiths--Dwork division of $\alpha\cdot G^2$ (one lift-and-divergence round), reduced mod $J_{18}$, times the pole factor $1/2$, evaluated on a representative $G\in\ker\mu_\alpha$ of a class in $W$. Its coordinate functions are quadratic forms on $W$, spanning a subspace of $\operatorname{Sym}^2(W^*)$, $\dim\operatorname{Sym}^2(W^*)=6$.
+
+The obstruction forms computed below are the polarisations of $S_0\circ s$, where $s:W\to\ker\mu_\alpha$ is the section determined by the exact basis $v^*_0,v^*_1,v^*_2$ of Lemma~\ref{lem:Wbasis}. They are therefore, as computed, forms attached to that named section. The passage from nonvanishing on the section to nonvanishing for every representative of every class in $W$ requires representative-independence of the obstruction under change of representative by an element of $\ker\rho$; that independence is not proved in this paper or in the Supplement, and is stated explicitly as an open point in the Supplement, \S5. The span statement proved in \S\ref{sec:stage2a}.4 is the statement for $S_0\circ s$.
+
+At the prime $p=2147483629$, the mod-$p$ obstruction for the reduction of this section has the following values: \textbf{0/6 lift} --- the six basis directions and pair directions are obstructed at second order; the obstruction span has rank \textbf{6/6}; the common-zero locus of the six forms is $\{0\}$. These are the mod-$p$ facts; the rest of this section lifts the span statement to $\mathbf Q$.
+
+\subsection{The good prime}
+
+\begin{lemma}[Good prime, localised]\label{lem:goodprime}
+The prime $p=2147483629$ is good for the Jacobian-ideal Gr\"obner basis in the localised sense: the mod-$p$ Gr\"obner basis is the reduction of an exact Gr\"obner basis with the same leading-term set and $p$-integral coefficients --- localised $(\mathrm{GB\text{-}int})_{(p)}$, not global integrality. Hence division by the exact Gr\"obner basis commutes with reduction at $p$.
+\end{lemma}
+
+The inputs are recomputed as in the Supplement, \S4: (1) the mod-$p$ set obtained from the six partials is the reduced Gr\"obner basis of $J_p$; (2) the six partials form a regular sequence over $\mathbf Z_{(p)}$ ($J_p$ zero-dimensional, Hilbert function equal to the complete-intersection Hilbert function in every degree). Together they imply localised $(\mathrm{GB\text{-}int})_{(p)}$.
+
+\subsection{Exact gap directions and denominator control}
+
+\begin{lemma}[Exact $W$ basis]\label{lem:Wbasis}
+The vectors $v^*_0,v^*_1,v^*_2$ form an exact $\mathbf Q$-basis of $W$. Their denominators are coprime to $p$, and the change-of-basis determinant to the mod-$p$ gap basis is $1$ mod $p$.
+\end{lemma}
+
+The membership $v^*_i\in\ker\mu_\alpha$ over $\mathbf Q$ is proved by the residue factorisation:
+$$
+\tau(\alpha G\beta)=\kappa\sum_i\operatorname{res}_i(\beta)^TB_i\operatorname{res}_i(G),
+\qquad \kappa\ne0;
+$$
+the sum $\sum_i\operatorname{res}_i^TB_i\operatorname{res}_i(v^*_i)$ vanishes on all $462$ coordinates for all three basis vectors, so $\alpha v^*_i=0$ in $R_{18}$ by socle-pairing nondegeneracy, i.e.\ $v^*_i\in\ker\mu_\alpha$. The basis property is certificate 3 of \S\ref{sec:certs} with Corollary~\ref{cor:gapdim}. The common denominator $\operatorname{den}(G)$ of the basis is coprime to $p$, and the change-of-basis determinant to the mod-$p$ gap basis is $1$ mod $p$ (Supplement, \S5).
+
+\begin{lemma}[Denominator control]\label{lem:denom}
+The exact $S_0$ values have denominators dividing $388{,}800\cdot\operatorname{den}(G)^2\cdot2$, and every factor of this bound is coprime to $p$, so the exact $S_0$ values are $p$-integral.
+\end{lemma}
+
+The exact $\alpha$ and $\mu_\alpha$ have denominators dividing $388{,}800=2^6\cdot3^5\cdot5^2$, coprime to $p$; division by a monic Gr\"obner basis with $p$-integral coefficients (Lemma~\ref{lem:goodprime}) introduces no $p$-denominator; and $\operatorname{den}(G)$ is coprime to $p$ (Lemma~\ref{lem:Wbasis}). Hence the bound $388{,}800\cdot\operatorname{den}(G)^2\cdot2$, all factors coprime to $p$.
+
+\subsection{Rank comparison: the exact obstruction}
+
+\begin{lemma}[Rank comparison]\label{lem:rankcomp}
+Let $M$ be a rational matrix with $p$-integral entries. Then
+$$
+\operatorname{rank}(M\bmod p)\le\operatorname{rank}_{\mathbf Q}(M).
+$$
+\end{lemma}
+
+\begin{proof}
+A minor vanishing over $\mathbf Q$ vanishes mod $p$.
+\end{proof}
+
+\begin{proposition}[Exact obstruction]\label{prop:exactobs}
+The exact obstruction forms span $\operatorname{Sym}^2(W^*)$ over $\mathbf Q$; hence $(S_0\circ s)(v)\ne0$ for every nonzero $v\in W$.
+\end{proposition}
+
+\begin{proof}
+The mod-$p$ obstruction forms for the section $s$ span $\operatorname{Sym}^2(W^*)$ (span rank $6/6$ at $p=2147483629$), with an exhibited $6\times6$ minor of determinant $125{,}764{,}212\bmod p\ne0$ (Supplement, \S5). The exact forms are $p$-integral (Lemma~\ref{lem:denom}) and reduce to the mod-$p$ forms (Lemma~\ref{lem:goodprime}: division commutes with reduction at $p$), so by rank comparison (Lemma~\ref{lem:rankcomp}) their exact span rank is $\ge6$, hence exactly $6$, since $\dim\operatorname{Sym}^2(W^*)=6$. The common zero of these quadrics on $W$ is therefore $\{0\}$: $(S_0\circ s)(v)\ne0$ for every nonzero $v\in W$. As noted in \S\ref{sec:stage2a}.1, extending this from the section $s$ to every representative of every class requires the representative-independence statement recorded as open in the Supplement, \S5.
+\end{proof}
+
+\section{Conclusion}\label{sec:main}
+
+Corollary~\ref{cor:gapdim} gives $\dim_{\mathbf Q}W=3$ and Proposition~\ref{prop:exactobs} gives $(S_0\circ s)(v)\ne0$ for every nonzero $v\in W$. If representative-independence of $S_0$ (\S\ref{sec:stage2a}.1) is supplied, then no second-order lift, hence no formal lift, exists along any nonzero gap direction; the variational Hodge conjecture then fails for $\alpha$ (see \cite{BEK}, Appendix A, Conjecture A.1 and Proposition A.2), and since the Hodge conjecture implies the variational Hodge conjecture, the Hodge conjecture is false. Without that independence statement, that conclusion is not proved here.
+
+\begin{thebibliography}{9}
+
+\bibitem[K]{K} E.~Kunz, \textit{Residues and Duality for Projective Algebraic Varieties}, University Lecture Series 47, American Mathematical Society, 2008 (with the assistance of and contributions by D.~A.~Cox and A.~Dickenstein).
+
+\bibitem[SS]{SS} G.~Scheja and U.~Storch, \textit{\"Uber Spurfunktionen bei vollst\"andigen Durchschnitten}, J. Reine Angew. Math. 278/279 (1975), 174--190.
+
+\bibitem[BEK]{BEK} S.~Bloch, H.~Esnault, and M.~Kerz, \textit{Deformation of algebraic cycle classes in characteristic zero}, Algebraic Geometry 1(3) (2014), 290--310; arXiv:1310.1773. Appendix A, Conjecture A.1 and Proposition A.2.
+
+\end{thebibliography}
+
+\section*{Supplementary material}
+
+\texttt{supplement.md} gives recomputation routes from \texttt{F\_smooth.json} (the explicit sextic $F$, 137 terms, and the four plane data). The exact basis vectors, obstruction forms, and Gr\"obner basis are not included.
+
+\end{document}
