@@ -15,8 +15,6 @@ This package contains only what is needed to prove the result and to verify that
 
 **Theorem T.** For the smooth sextic fourfold $X=\{F=0\}\subset\mathbf P^5$ and the rational Hodge class $\alpha$ given by the sum of the classes of four planes $P_0,P_1,P_2,P_3\subset X$: $\dim_{\mathbf Q}W=3$, and $S_0(v)\ne0$ for every nonzero $v\in W$, where $W=\ker\mu_\alpha/\ker\rho$ is the first-order gap space and $S_0$ is the second-order obstruction map. Hence $\alpha$ admits no formal lift along any nonzero gap direction, the variational Hodge conjecture fails for $\alpha$, and — since the Hodge conjecture implies the variational Hodge conjecture — the Hodge conjecture is false.
 
-This makes the work eligible for the Clay Mathematics Institute Millennium Prize ($1,000,000) for the Hodge conjecture.
-
 ## Files
 
 | File | What it is |
