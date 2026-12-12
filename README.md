@@ -5,6 +5,10 @@
 **Preprint (Zenodo):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25108033.svg)](https://doi.org/10.5281/zenodo.25108033)
 **License:** [CC BY 4.0](LICENSE)
 
+## The step from frozen to not algebraic
+
+The class is frozen: it cannot deform with the sextic in any of the three gap directions — the second-order obstruction is nonzero in every direction. The Hodge conjecture implies the variational Hodge conjecture, which would require the class to deform. Since the class does not deform, it is not algebraic, and the Hodge conjecture is false.
+
 This package contains only what is needed to prove the result and to verify that proof — nothing else.
 
 ## The result
